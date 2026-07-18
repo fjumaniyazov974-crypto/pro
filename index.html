@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumaniyozov Farrux | Portfolio</title>
+    <meta name="description" content="Professional portfolio of Jumaniyozov Farrux, Software Developer & Frontend Developer specializing in high-performance web applications, modern interfaces, and glassmorphic designs.">
+    <meta name="keywords" content="Jumaniyozov Farrux, Software Developer, Frontend Developer, Web Portfolio, JavaScript, CSS, HTML">
+    
+    <style>
+        /* --- CORE CONFIGURATION & DESIGN TOKENS --- */
+        :root {
+            --bg-dark: #07060e;
+            --bg-glass: rgba(255, 255, 255, 0.02);
+            --bg-glass-hover: rgba(255, 255, 255, 0.06);
+            --border-glass: rgba(255, 255, 255, 0.07);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --secondary: #d946ef;
+            --accent: #14b8a6;
+            --font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            --easing-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 8rem 0 2rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 40%, var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all var(--transition-speed) var(--easing-smooth);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-glass-hover);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(99, 102, 241, 0.15);
+        }
+
+        /* --- BUTTON ARCHITECTURE --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 2.2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all var(--transition-speed) var(--easing-smooth);
+            gap: 0.6rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid var(--border-glass);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #ffffff;
+        }
+
+        /* --- BACKGROUND PARTICLES MATRIX --- */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- GLOBAL PROGRESS BAR --- */
+        .scroll-timeline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            z-index: 1001;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+        }
+
+        /* --- NAVIGATION SYSTEM --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            transition: all var(--transition-speed) var(--easing-smooth);
+        }
+
+        header.sticky {
+            background: rgba(7, 6, 14, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 0.9rem 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(135deg, #ffffff 40%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        .nav-item-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all var(--transition-speed) var(--easing-smooth);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .nav-item-link:hover, .nav-item-link.active {
+            color: #ffffff;
+        }
+
+        .nav-item-link.active {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background-color: var(--text-primary);
+            transition: transform var(--transition-speed) ease, opacity var(--transition-speed) ease;
+        }
+
+        /* --- HERO SECTOR --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 6rem;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-welcome {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            min-height: 2.5rem;
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--accent);
+            animation: blink 0.9s infinite;
+            margin-left: 4px;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .hero-graphic {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .blob-frame {
+            width: 340px;
+            height: 340px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 65% 35% 45% 55% / 60% 40% 60% 40%;
+            animation: deform 9s ease-in-out infinite;
+            border: 4px solid var(--border-glass);
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .blob-frame svg {
+            width: 60%;
+            height: 60%;
+            fill: #ffffff;
+            opacity: 0.85;
+        }
+
+        @keyframes deform {
+            0% { border-radius: 65% 35% 45% 55% / 60% 40% 60% 40%; }
+            50% { border-radius: 40% 60% 60% 40% / 50% 55% 45% 50%; }
+            100% { border-radius: 65% 35% 45% 55% / 60% 40% 60% 40%; }
+        }
+
+        /* --- ABOUT SECTOR --- */
+        .about-matrix {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .metric-item {
+            text-align: center;
+            padding: 1.8rem;
+        }
+
+        .metric-value {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .metric-lbl {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.4rem;
+        }
+
+        .info-cards-pack {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .meta-detail-card h4 {
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-detail-card p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* --- SKILLS MATRIX --- */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem 3rem;
+        }
+
+        .bar-wrapper {
+            width: 100%;
+        }
+
+        .bar-heading {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .bar-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .bar-pct {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            transition: width 1.6s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        /* --- PROJECTS GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .proj-card {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .proj-media-placeholder {
+            width: 100%;
+            height: 190px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.07), rgba(217, 70, 239, 0.07));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .proj-media-placeholder svg {
+            width: 45px;
+            height: 45px;
+            fill: rgba(255, 255, 255, 0.15);
+            transition: all var(--transition-speed) var(--easing-smooth);
+        }
+
+        .proj-card:hover .proj-media-placeholder svg {
+            transform: scale(1.15);
+            fill: var(--primary);
+        }
+
+        .proj-content {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .proj-heading {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: #ffffff;
+        }
+
+        .proj-summary {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .proj-tokens {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .token {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            color: var(--text-secondary);
+        }
+
+        .proj-anchors {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .anchor-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .anchor-link:hover {
+            color: var(--accent);
+        }
+
+        /* --- TIMELINE COMPONENT (EDUCATION & ACHIEVEMENTS) --- */
+        .chronology-tree {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-left: 2.5rem;
+        }
+
+        .chronology-tree::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent), transparent);
+        }
+
+        .chronology-node {
+            position: relative;
+            margin-bottom: 3.5rem;
+        }
+
+        .chronology-marker {
+            position: absolute;
+            left: calc(-2.5rem - 6px);
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+            border: 2.5px solid var(--bg-dark);
+            transition: all var(--transition-speed) var(--easing-smooth);
+        }
+
+        .chronology-node:hover .chronology-marker {
+            background: var(--secondary);
+            box-shadow: 0 0 16px var(--secondary);
+            transform: scale(1.25);
+        }
+
+        .chronology-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .chronology-stamp {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.15);
+        }
+
+        .chronology-org {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .chronology-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .chronology-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* --- HOBBIES ARCHITECTURE --- */
+        .hobbies-layout {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .hobby-box {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .hobby-avatar-container {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 1.5rem auto;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-speed) var(--easing-smooth);
+        }
+
+        .hobby-avatar-container svg {
+            width: 26px;
+            height: 26px;
+            fill: var(--accent);
+            transition: all var(--transition-speed) var(--easing-smooth);
+        }
+
+        .hobby-box:hover .hobby-avatar-container {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 25px var(--primary-glow);
+        }
+
+        .hobby-box:hover .hobby-avatar-container svg {
+            fill: #ffffff;
+            transform: rotate(10deg);
+        }
+
+        .hobby-box h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* --- INTERACTIVE COMMUNICATIONS SECTOR --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-directory {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .directory-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .directory-icon-frame {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .directory-icon-frame svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--accent);
+        }
+
+        .directory-info h4 {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .directory-info p {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .dispatch-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-element {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 0.9rem 1.25rem;
+            color: #ffffff;
+            font-family: var(--font-stack);
+            font-size: 0.95rem;
+            transition: all var(--transition-speed) var(--easing-smooth);
+            outline: none;
+        }
+
+        .input-element:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+        }
+
+        textarea.input-element {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        /* --- FOOTER ENGINE --- */
+        footer {
+            border-top: 1px solid var(--border-glass);
+            padding: 4rem 0;
+            background: rgba(4, 3, 8, 0.8);
+            position: relative;
+        }
+
+        .footer-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .networks-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .network-anchor {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-speed) var(--easing-smooth);
+        }
+
+        .network-anchor svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-secondary);
+            transition: fill var(--transition-speed) ease;
+        }
+
+        .network-anchor:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .network-anchor:hover svg {
+            fill: var(--accent);
+        }
+
+        .footer-declaration {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- BACK TO TOP COMPONENT --- */
+        .ascent-trigger {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-speed) var(--easing-smooth);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .ascent-trigger.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .ascent-trigger:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+
+        .ascent-trigger svg {
+            width: 18px;
+            height: 18px;
+            fill: #ffffff;
+        }
+
+        /* --- VISUAL STAGE REVEALS (SCROLL ANIMATIONS) --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.85s var(--easing-smooth), transform 0.85s var(--easing-smooth);
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE MEDIA PIPELINES --- */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hobbies-layout {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 6rem 0 2rem 0;
+            }
+            .hero-layout {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-title {
+                font-size: 3rem;
+            }
+            .hero-graphic {
+                order: -1;
+            }
+            .blob-frame {
+                width: 270px;
+                height: 270px;
+            }
+            .info-cards-pack, .metrics-grid, .skills-container, .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .nav-list {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 80%;
+                max-width: 320px;
+                background: rgba(7, 6, 14, 0.98);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                border-radius: 0;
+                border: none;
+                border-left: 1px solid var(--border-glass);
+                transition: right 0.4s cubic-bezier(0.1, 1, 0.1, 1);
+            }
+            .nav-list.active {
+                right: 0;
+            }
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            .hero-sub {
+                font-size: 1.25rem;
+            }
+            .gallery-grid, .hobbies-layout {
+                grid-template-columns: 1fr;
+            }
+            .hero-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CANVAS PARTICLES MATRIX -->
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="app-container">
+        
+        <!-- SCROLL TIMELINE PROGRESS -->
+        <div class="scroll-timeline">
+            <div class="scroll-progress" id="timelineBar"></div>
+        </div>
+
+        <!-- FIXED NAVIGATION HEADER -->
+        <header id="appHeader">
+            <div class="container nav-wrapper">
+                <a href="#home" class="brand-logo">FARRUX.</a>
+                <button class="hamburger" id="navToggle" aria-label="Toggle Navigation Framework">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-list" id="navContainer">
+                    <li><a href="#home" class="nav-item-link active">Home</a></li>
+                    <li><a href="#about" class="nav-item-link">About</a></li>
+                    <li><a href="#skills" class="nav-item-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-item-link">Projects</a></li>
+                    <li><a href="#education" class="nav-item-link">Education</a></li>
+                    <li><a href="#hobbies" class="nav-item-link">Hobbies</a></li>
+                    <li><a href="#achievements" class="nav-item-link">Achievements</a></li>
+                    <li><a href="#contact" class="nav-item-link">Contact</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- HERO ENTRY SECTOR -->
+        <section id="home" class="hero">
+            <div class="container hero-layout">
+                <div class="hero-context">
+                    <span class="hero-welcome">System.Init() Successful</span>
+                    <h1 class="hero-title">Hi, I'm <span>Jumaniyozov Farrux</span></h1>
+                    <div class="hero-sub">
+                        <span id="typingOutput"></span><span class="cursor-blink">|</span>
+                    </div>
+                    <p class="hero-description">
+                        I specialize in creating high-performance architectural systems and intuitive frontend platforms. Dedicated to writing clean, maintainable, production-ready code.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary">Initiate Contact</a>
+                        <a href="#" class="btn btn-secondary" download>
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+                            Get Resume CV
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-graphic" id="spaceParallax">
+                    <div class="blob-frame">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT METRICS SECTOR -->
+        <section id="about" class="scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">About Profile</h2>
+                </div>
+                <div class="about-matrix">
+                    <div class="metrics-grid">
+                        <div class="glass-card metric-item">
+                            <span class="metric-value" data-value="4">0</span>
+                            <span class="metric-lbl">Years Enterprise Dev</span>
+                        </div>
+                        <div class="glass-card metric-item">
+                            <span class="metric-value" data-value="55">0</span>
+                            <span class="metric-lbl">Deployments Verified</span>
+                        </div>
+                        <div class="glass-card metric-item">
+                            <span class="metric-value" data-value="20">0</span>
+                            <span class="metric-lbl">Satisfied Affiliates</span>
+                        </div>
+                    </div>
+                    <div class="info-cards-pack">
+                        <div class="glass-card meta-detail-card">
+                            <h4>Full Identity</h4>
+                            <p>Jumaniyozov Farrux</p>
+                        </div>
+                        <div class="glass-card meta-detail-card">
+                            <h4>Domain Profession</h4>
+                            <p>Software / Frontend Engineer</p>
+                        </div>
+                        <div class="glass-card meta-detail-card">
+                            <h4>Geographic Node</h4>
+                            <p>Tashkent, Uzbekistan</p>
+                        </div>
+                        <div class="glass-card meta-detail-card">
+                            <h4>Secure Comms</h4>
+                            <p>farrux.dev@example.com</p>
+                        </div>
+                        <div class="glass-card meta-detail-card">
+                            <h4>Seniority Grade</h4>
+                            <p>Professional Mid-Senior</p>
+                        </div>
+                        <div class="glass-card meta-detail-card">
+                            <h4>Lingual Compilers</h4>
+                            <p>English, Uzbek, Russian</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS COMPILER SECTOR -->
+        <section id="skills" class="scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Technical Compilers</h2>
+                </div>
+                <div class="skills-container">
+                    <!-- HTML5 -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">HTML5 / Architecture Semantics</span>
+                            <span class="bar-pct">96%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="96%"></div>
+                        </div>
+                    </div>
+                    <!-- CSS3 -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">CSS3 / Advanced Layout Matrices (Grid/Flex)</span>
+                            <span class="bar-pct">92%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="92%"></div>
+                        </div>
+                    </div>
+                    <!-- JS ES6+ -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">Vanilla JavaScript Engine (ES6+)</span>
+                            <span class="bar-pct">90%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="90%"></div>
+                        </div>
+                    </div>
+                    <!-- SCSS -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">SCSS Stylesheet Architecture</span>
+                            <span class="bar-pct">87%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="87%"></div>
+                        </div>
+                    </div>
+                    <!-- Bootstrap -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">Bootstrap Layer Templates</span>
+                            <span class="bar-pct">82%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="82%"></div>
+                        </div>
+                    </div>
+                    <!-- Tailwind -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">Tailwind CSS Custom Composites</span>
+                            <span class="bar-pct">94%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="94%"></div>
+                        </div>
+                    </div>
+                    <!-- Git -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">Git Version Control Framework</span>
+                            <span class="bar-pct">90%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="90%"></div>
+                        </div>
+                    </div>
+                    <!-- GitHub -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">GitHub Actions & Deployment Pipelines</span>
+                            <span class="bar-pct">88%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="88%"></div>
+                        </div>
+                    </div>
+                    <!-- Figma -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">Figma Schematics Analysis</span>
+                            <span class="bar-pct">83%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="83%"></div>
+                        </div>
+                    </div>
+                    <!-- Responsive Design -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">Adaptive & Responsive Interface Scaling</span>
+                            <span class="bar-pct">97%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="97%"></div>
+                        </div>
+                    </div>
+                    <!-- UI/UX -->
+                    <div class="bar-wrapper">
+                        <div class="bar-heading">
+                            <span class="bar-label">UI/UX Layout Usability Principles</span>
+                            <span class="bar-pct">85%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-target-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS GALLERY SECTOR -->
+        <section id="projects" class="scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Production Systems</h2>
+                </div>
+                <div class="gallery-grid">
+                    <!-- Card 1 -->
+                    <div class="glass-card proj-card">
+                        <div class="proj-media-placeholder">
+                            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H5v-4h9v4zm0-5H5V8h9v4zm5 5h-4V8h4v9z"/></svg>
+                        </div>
+                        <div class="proj-content">
+                            <h3 class="proj-heading">Analytical Telemetry Portal</h3>
+                            <p class="proj-summary">High-frequency visual monitoring workspace built to parse concurrent server metrics streams with smooth client chart updates.</p>
+                            <div class="proj-tokens">
+                                <span class="token">JavaScript</span>
+                                <span class="token">Tailwind CSS</span>
+                                <span class="token">CanvasAPI</span>
+                            </div>
+                            <div class="proj-anchors">
+                                <a href="#" class="anchor-link">Launch Live ↗</a>
+                                <a href="#" class="anchor-link">Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="glass-card proj-card">
+                        <div class="proj-media-placeholder">
+                            <svg viewBox="0 0 24 24"><path d="M15.55 13c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.37-.66-.11-1.48-.87-1.48H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7l1.1-2h7.45zM6.16 5h12.15l-2.76 5H8.53L6.16 5zM7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                        </div>
+                        <div class="proj-content">
+                            <h3 class="proj-heading">Asynchronous Store Matrix</h3>
+                            <p class="proj-summary">A modular e-commerce interface using pure storage handlers for optimized instant caching operations without lag overhead.</p>
+                            <div class="proj-tokens">
+                                <span class="token">HTML5</span>
+                                <span class="token">SCSS Layers</span>
+                                <span class="token">ES6 Modules</span>
+                            </div>
+                            <div class="proj-anchors">
+                                <a href="#" class="anchor-link">Launch Live ↗</a>
+                                <a href="#" class="anchor-link">Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="glass-card proj-card">
+                        <div class="proj-media-placeholder">
+                            <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+                        </div>
+                        <div class="proj-content">
+                            <h3 class="proj-heading">Operational Board Framework</h3>
+                            <p class="proj-summary">A beautiful glassmorphic team tracking platform mapping client tasks to an efficient indexedDB background engine database.</p>
+                            <div class="proj-tokens">
+                                <span class="token">UI/UX Design</span>
+                                <span class="token">CSS Grid</span>
+                                <span class="token">indexedDB</span>
+                            </div>
+                            <div class="proj-anchors">
+                                <a href="#" class="anchor-link">Launch Live ↗</a>
+                                <a href="#" class="anchor-link">Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="glass-card proj-card">
+                        <div class="proj-media-placeholder">
+                            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                        </div>
+                        <div class="proj-content">
+                            <h3 class="proj-heading">Synchronous WebSocket Terminal</h3>
+                            <p class="proj-summary">Lightweight team communication client using low-latency WebSockets streams to coordinate cross-device active structures.</p>
+                            <div class="proj-tokens">
+                                <span class="token">WebSockets</span>
+                                <span class="token">Node Logic</span>
+                                <span class="token">CSS Tokens</span>
+                            </div>
+                            <div class="proj-anchors">
+                                <a href="#" class="anchor-link">Launch Live ↗</a>
+                                <a href="#" class="anchor-link">Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="glass-card proj-card">
+                        <div class="proj-media-placeholder">
+                            <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+                        </div>
+                        <div class="proj-content">
+                            <h3 class="proj-heading">Dynamic Vector Map Grid</h3>
+                            <p class="proj-summary">Custom geoJSON rendering matrix designed directly inside the client context window layer for asset tracing optimization maps.</p>
+                            <div class="proj-tokens">
+                                <span class="token">geoJSON Engine</span>
+                                <span class="token">REST Integration</span>
+                                <span class="token">Figma Sketch</span>
+                            </div>
+                            <div class="proj-anchors">
+                                <a href="#" class="anchor-link">Launch Live ↗</a>
+                                <a href="#" class="anchor-link">Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="glass-card proj-card">
+                        <div class="proj-media-placeholder">
+                            <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                        </div>
+                        <div class="proj-content">
+                            <h3 class="proj-heading">Programmatic Processing Core</h3>
+                            <p class="proj-summary">A specialized web platform computing frequency analysis spectrum nodes straight via programmatic AudioContext configurations.</p>
+                            <div class="proj-tokens">
+                                <span class="token">AudioContext</span>
+                                <span class="token">Canvas Framework</span>
+                                <span class="token">SCSS Preprocessor</span>
+                            </div>
+                            <div class="proj-anchors">
+                                <a href="#" class="anchor-link">Launch Live ↗</a>
+                                <a href="#" class="anchor-link">Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION BACKGROUND TIMELINE -->
+        <section id="education" class="scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Education Path</h2>
+                </div>
+                <div class="chronology-tree">
+                    <!-- Node 1 -->
+                    <div class="chronology-node">
+                        <div class="chronology-marker"></div>
+                        <div class="chronology-meta">
+                            <span class="chronology-stamp">2020 - 2024</span>
+                            <span class="chronology-org">National Information University</span>
+                        </div>
+                        <h3 class="timeline-title">Bachelor of Science in Software Engineering</h3>
+                        <p class="chronology-text">Deep curriculum centered on modular architectures, rigorous database normalization methods, continuous algorithmic optimizations, and strict data structure layouts.</p>
+                    </div>
+                    <!-- Node 2 -->
+                    <div class="chronology-node">
+                        <div class="chronology-marker"></div>
+                        <div class="chronology-meta">
+                            <span class="chronology-stamp">2019</span>
+                            <span class="chronology-org">Advanced Systems Tech Academy</span>
+                        </div>
+                        <h3 class="timeline-title">Frontend Engineering Architecture Specialist</h3>
+                        <p class="chronology-text">Comprehensive validation covering extreme async event loop profiles, high-performance web asset parsing, and structural cross-browser layout operations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOBBIES CORNER SECTOR -->
+        <section id="hobbies" class="scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Personal Spheres</h2>
+                </div>
+                <div class="hobbies-layout">
+                    <!-- Unit 1 -->
+                    <div class="glass-card hobby-box">
+                        <div class="hobby-avatar-container">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        </div>
+                        <h3>Open Architectures</h3>
+                    </div>
+                    <!-- Unit 2 -->
+                    <div class="glass-card hobby-box">
+                        <div class="hobby-avatar-container">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5.04 8.81l-1.42 1.42c-.22.22-.53.3-.82.23-.42-.1-.86-.16-1.3-.16-2.48 0-4.5 2.02-4.5 4.5 0 .44.06.88.16 1.3.07.29-.01.6-.23.82l-1.42 1.42c-.44.44-1.16.36-1.51-.17-1.1-1.68-1.69-3.66-1.69-5.77 0-5.79 4.71-10.5 10.5-10.5 2.11 0 4.09.59 5.77 1.69.53.35.61 1.07.17 1.51z"/></svg>
+                        </div>
+                        <h3>Astrophysics</h3>
+                    </div>
+                    <!-- Unit 3 -->
+                    <div class="glass-card hobby-box">
+                        <div class="hobby-avatar-container">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h3l2 5H5L3 4zm5 0h3l2 5h-4L9 4zm5 0h3l2 5h-4l-1-5zm5 0h3l-2 5h-3l2-5zM2 10h20v9c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1v-9zm4 3v4h3v-4H6zm5 0v4h3v-4h-3z"/></svg>
+                        </div>
+                        <h3>Cinematography</h3>
+                    </div>
+                    <!-- Unit 4 -->
+                    <div class="glass-card hobby-box">
+                        <div class="hobby-avatar-container">
+                            <svg viewBox="0 0 24 24"><path d="M19 5h-2V3c0-.55-.45-1-1-1H8c-.55 0-1 .45-1 1v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-5 0h-4V4h4v1z"/></svg>
+                        </div>
+                        <h3>Chess Logic</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS HISTORIC SEQUENCE -->
+        <section id="achievements" class="scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Milestones</h2>
+                </div>
+                <div class="chronology-tree">
+                    <!-- Achievement 1 -->
+                    <div class="chronology-node">
+                        <div class="chronology-marker"></div>
+                        <div class="chronology-meta">
+                            <span class="chronology-stamp">2025</span>
+                            <span class="chronology-org">Global Innovation Hub</span>
+                        </div>
+                        <h3 class="timeline-title">1st Ranking Excellence - Architectural Marathon</h3>
+                        <p class="chronology-text">Designed and built a highly transactional data-caching middleware algorithm layer within a strict, continuous team coding cycle.</p>
+                    </div>
+                    <!-- Achievement 2 -->
+                    <div class="chronology-node">
+                        <div class="chronology-marker"></div>
+                        <div class="chronology-meta">
+                            <span class="chronology-stamp">2023</span>
+                            <span class="chronology-org">Open Matrix Collective</span>
+                        </div>
+                        <h3 class="timeline-title">Core Systems Package Architect</h3>
+                        <p class="chronology-text">Contributed structural rendering optimizations to core upstream browser parsing libraries utilized globally.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT INTERACTIVE DISPATCH -->
+        <section id="contact" class="scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Secure Portal</h2>
+                </div>
+                <div class="contact-layout">
+                    <div class="contact-directory">
+                        <div class="glass-card directory-card">
+                            <div class="directory-icon-frame">
+                                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </div>
+                            <div class="directory-info">
+                                <h4>Email Terminal</h4>
+                                <p>farrux.dev@example.com</p>
+                            </div>
+                        </div>
+                        <div class="glass-card directory-card">
+                            <div class="directory-icon-frame">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            </div>
+                            <div class="directory-info">
+                                <h4>System Coordinates</h4>
+                                <p>Tashkent, Uzbekistan</p>
+                            </div>
+                        </div>
+                        <div class="glass-card directory-card">
+                            <div class="directory-icon-frame">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                            </div>
+                            <div class="directory-info">
+                                <h4>Availability Node</h4>
+                                <p>Active Global Contracts</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <form class="dispatch-form" id="commsForm" onsubmit="event.preventDefault(); alert('Transmission dispatched successfully.'); this.reset();">
+                            <input type="text" class="input-element" placeholder="Identify Sender (Name)" required>
+                            <input type="email" class="input-element" placeholder="Return Address (Email)" required>
+                            <input type="text" class="input-element" placeholder="Subject Vector" required>
+                            <textarea class="input-element" placeholder="Message Payload Body..." required></textarea>
+                            <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Dispatch Payload</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STANDARD FOOTER ARCHITECTURE -->
+        <footer>
+            <div class="container footer-wrapper">
+                <a href="#home" class="brand-logo">FARRUX.</a>
+                <div class="networks-row">
+                    <a href="#" class="network-anchor" aria-label="Github Profile Engine">
+                        <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                    </a>
+                    <a href="#" class="network-anchor" aria-label="LinkedIn Profile Engine">
+                        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </a>
+                    <a href="#" class="network-anchor" aria-label="Telegram Channel Node">
+                        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.28 7.68-6.92c.34-.31-.07-.48-.52-.18L7.74 13.3 3.64 12c-.89-.27-.9-.89.19-1.32l16.05-6.19c.74-.27 1.39.18 1.16 1.19l-2.73 12.87c-.2 1-.8 1.25-1.64.78l-4.16-3.07-2.01 1.94c-.22.22-.4.4-.82.4z"/></svg>
+                    </a>
+                </div>
+                <p class="footer-declaration">&copy; 2026 Jumaniyozov Farrux. Architectural optimization verified.</p>
+            </div>
+        </footer>
+
+        <!-- BACK TO TOP TARGET BUTTON -->
+        <button class="ascent-trigger" id="scrollTopTrigger" aria-label="Ascend to header layer">
+            <svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+        </button>
+
+    </div>
+
+    <!-- HIGH-PERFORMANCE SCRIPTS MODULE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- HEADER POSITION TRACKING LAYERS ---
+            const appHeader = document.getElementById('appHeader');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    appHeader.classList.add('sticky');
+                } else {
+                    appHeader.classList.remove('sticky');
+                }
+            });
+
+            // --- MOBILE NAV CONTAINER LOGIC ---
+            const navToggle = document.getElementById('navToggle');
+            const navContainer = document.getElementById('navContainer');
+            const itemLinks = document.querySelectorAll('.nav-item-link');
+
+            navToggle.addEventListener('click', () => {
+                navToggle.classList.toggle('active');
+                navContainer.classList.toggle('active');
+            });
+
+            itemLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navToggle.classList.remove('active');
+                    navContainer.classList.remove('active');
+                });
+            });
+
+            // --- PROGRESS METRICS GRAPH ---
+            const timelineBar = document.getElementById('timelineBar');
+            window.addEventListener('scroll', () => {
+                const totalScrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+                if (totalScrollableHeight > 0) {
+                    const trackingPercentage = (window.scrollY / totalScrollableHeight) * 100;
+                    timelineBar.style.width = `${trackingPercentage}%`;
+                }
+            });
+
+            // --- GLOBAL BACK TO TOP BUTTON LOGIC ---
+            const scrollTopTrigger = document.getElementById('scrollTopTrigger');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 600) {
+                    scrollTopTrigger.classList.add('active');
+                } else {
+                    scrollTopTrigger.classList.remove('active');
+                }
+            });
+            scrollTopTrigger.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // --- NATIVE TYPING ITERATOR LOGIC ---
+            const typingOutput = document.getElementById('typingOutput');
+            const systemsMatrix = ["Software Developer", "Frontend Developer", "Systems Architect"];
+            let matrixIndex = 0;
+            let characterIndex = 0;
+            let deletionFlag = false;
+
+            function processTypingEngine() {
+                const baseString = systemsMatrix[matrixIndex];
+                if (deletionFlag) {
+                    typingOutput.textContent = baseString.substring(0, characterIndex - 1);
+                    characterIndex--;
+                } else {
+                    typingOutput.textContent = baseString.substring(0, characterIndex + 1);
+                    characterIndex++;
+                }
+
+                let typingInterval = deletionFlag ? 35 : 75;
+
+                if (!deletionFlag && characterIndex === baseString.length) {
+                    typingInterval = 2200; // Text hold delay
+                    deletionFlag = true;
+                } else if (deletionFlag && characterIndex === 0) {
+                    deletionFlag = false;
+                    matrixIndex = (matrixIndex + 1) % systemsMatrix.length;
+                    typingInterval = 400; // Reset state delay
+                }
+
+                setTimeout(processTypingEngine, typingInterval);
+            }
+            setTimeout(processTypingEngine, 600);
+
+            // --- GRAPHIC PARALLAX MATRIX DISPLACEMENT ---
+            const spaceParallax = document.getElementById('spaceParallax');
+            window.addEventListener('mousemove', (event) => {
+                const shiftX = (window.innerWidth / 2 - event.pageX) / 50;
+                const shiftY = (window.innerHeight / 2 - event.pageY) / 50;
+                if (spaceParallax && window.innerWidth > 768) {
+                    spaceParallax.style.transform = `translate3d(${shiftX}px, ${shiftY}px, 0)`;
+                }
+            });
+
+            // --- INTERSECTION MONITOR ENGINE ---
+            const scrollReveals = document.querySelectorAll('.scroll-reveal');
+            const metricValues = document.querySelectorAll('.metric-value');
+            const barFills = document.querySelectorAll('.bar-fill');
+            let metricsAnimated = false;
+
+            const trackingObserver = new IntersectionObserver((observedEntries) => {
+                observedEntries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Activate section animation
+                        if (entry.target.classList.contains('scroll-reveal')) {
+                            entry.target.classList.add('visible');
+                        }
+
+                        // Animate skills skill progress bars
+                        if (entry.target.id === 'skills') {
+                            barFills.forEach(bar => {
+                                bar.style.width = bar.getAttribute('data-target-width');
+                            });
+                        }
+
+                        // Run numeric counter increments
+                        if (entry.target.id === 'about' && !metricsAnimated) {
+                            metricsAnimated = true;
+                            metricValues.forEach(element => {
+                                const terminalValue = parseInt(element.getAttribute('data-value'), 10);
+                                let coreCounter = 0;
+                                const accelerationFactor = terminalValue > 25 ? 25 : 180;
+                                const counterTimer = setInterval(() => {
+                                    coreCounter++;
+                                    element.textContent = coreCounter;
+                                    if (coreCounter === terminalValue) {
+                                        clearInterval(counterTimer);
+                                    }
+                                }, accelerationFactor);
+                            });
+                        }
+                    }
+                });
+            }, { root: null, threshold: 0.12, rootMargin: '0px' });
+
+            scrollReveals.forEach(el => trackingObserver.observe(el));
+            const targetedSkills = document.getElementById('skills');
+            const targetedAbout = document.getElementById('about');
+            if (targetedSkills) trackingObserver.observe(targetedSkills);
+            if (targetedAbout) trackingObserver.observe(targetedAbout);
+
+            // --- NAVIGATION LAYER TRACKING MANAGER ---
+            const elementSections = document.querySelectorAll('section');
+            window.addEventListener('scroll', () => {
+                let locationIdentifier = '';
+                elementSections.forEach(sec => {
+                    const topOffset = sec.offsetTop;
+                    if (window.scrollY >= (topOffset - 260)) {
+                        locationIdentifier = sec.getAttribute('id');
+                    }
+                });
+
+                itemLinks.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href').slice(1) === locationIdentifier) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // --- NATIVE INTERACTION CANVAS PARTICLES SYSTEMS ---
+            const pCanvas = document.getElementById('particle-canvas');
+            const pCtx = pCanvas.getContext('2d');
+            let systemParticles = [];
+            
+            function scaleCanvasMatrix() {
+                pCanvas.width = window.innerWidth;
+                pCanvas.height = window.innerHeight;
+            }
+            scaleCanvasMatrix();
+            window.addEventListener('resize', scaleCanvasMatrix);
+
+            class ParticleInstance {
+                constructor() {
+                    this.resetState();
+                }
+                resetState() {
+                    this.posX = Math.random() * pCanvas.width;
+                    this.posY = Math.random() * pCanvas.height;
+                    this.radius = Math.random() * 1.6 + 0.4;
+                    this.velocityX = Math.random() * 0.26 - 0.13;
+                    this.velocityY = Math.random() * 0.26 - 0.13;
+                }
+                process() {
+                    this.posX += this.velocityX;
+                    this.posY += this.velocityY;
+
+                    if (this.posX > pCanvas.width || this.posX < 0 || this.posY > pCanvas.height || this.posY < 0) {
+                        this.resetState();
+                    }
+                }
+                render() {
+                    pCtx.fillStyle = 'rgba(99, 102, 241, 0.2)';
+                    pCtx.beginPath();
+                    pCtx.arc(this.posX, this.posY, this.radius, 0, Math.PI * 2);
+                    pCtx.fill();
+                }
+            }
+
+            function deployParticlesPool() {
+                const calculatedDensity = Math.min(Math.floor(window.innerWidth / 16), 75);
+                systemParticles = [];
+                for (let k = 0; k < calculatedDensity; k++) {
+                    systemParticles.push(new ParticleInstance());
+                }
+            }
+            deployParticlesPool();
+            window.addEventListener('resize', deployParticlesPool);
+
+            function executionLoop() {
+                pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+                for (let m = 0; m < systemParticles.length; m++) {
+                    systemParticles[m].process();
+                    systemParticles[m].render();
+                }
+                requestAnimationFrame(executionLoop);
+            }
+            executionLoop();
+
+        });
+    </script>
+</body>
+</html>
